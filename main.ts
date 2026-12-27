@@ -22,8 +22,13 @@ function swapAdjacentCharacters(line: string): string {
   return swapped.join("");
 }
 
+function outputNameFor(inputName: string): string {
+  const baseName = inputName.endsWith(".in") ? inputName.slice(0, -3) : inputName;
+  return `${baseName}.out`;
+}
+
 const outputText = inputText.split("\n").map(swapAdjacentCharacters).join("\n");
-const outputName = `${inputName.endsWith(".in") ? inputName.slice(0, -3) : inputName}.out`;
+const outputName = outputNameFor(inputName);
 
 mkdirSync(outputDirectory, { recursive: true });
 writeFileSync(join(outputDirectory, outputName), outputText, "utf8");
