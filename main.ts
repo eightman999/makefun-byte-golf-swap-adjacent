@@ -1,3 +1,7 @@
+// Read the only input file as UTF-8 text.
+// Split it on LF and spread each line into its Unicode code points.
+// Exchange the characters at positions 0 and 1, 2 and 3, and so on.
+// Join the lines back together with LF endings.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
